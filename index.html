@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths exam checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef3f6; --grid:#d5e0e8; --ink:#14263a; --muted:#5d6f80;
+  --card:#fbfdfe; --line:#c3d1dc; --accent:#1f6f5c; --accent-soft:#d3ebe3; --warn:#a4561f;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); font:17px/1.45 var(--body); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 56px}
+header{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:2px solid var(--ink); padding:18px 0 14px; margin:0 -16px 24px; padding-left:16px; padding-right:16px}
+.top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+h1{font:700 1.6rem/1.1 var(--head); margin:0}
+.pct{font:700 2.4rem/1 var(--head); color:var(--accent)}
+.sub{color:var(--muted); font-size:.95rem; margin:4px 0 10px}
+.bar{height:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:7px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .35s ease}
+.unit{background:var(--card); border:1.5px solid var(--ink); border-radius:10px; margin-bottom:20px; padding:16px 18px 10px}
+.uhead{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+h2{font:700 1.2rem/1.2 var(--head); margin:0}
+.badge{font-size:.8rem; font-weight:600; color:var(--warn); border:1.5px solid var(--warn); border-radius:5px; padding:0 6px; margin-left:8px; white-space:nowrap}
+.count{color:var(--muted); font-size:.9rem; white-space:nowrap}
+.unit .bar{height:8px; margin:8px 0 8px; border-width:1px}
+.note{color:var(--muted); font-size:.9rem; margin:0 0 6px}
+ul{list-style:none; margin:0; padding:0}
+li{border-top:1px dashed var(--line)}
+label{display:flex; gap:12px; align-items:flex-start; padding:10px 0; cursor:pointer}
+input{appearance:none; flex:none; width:22px; height:22px; margin-top:1px; border:2px solid var(--ink); border-radius:5px; background:#fff; cursor:pointer; display:grid; place-content:center}
+input:checked{background:var(--accent); border-color:var(--accent)}
+input:checked::after{content:""; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
+.t small{display:block; color:var(--muted); font-size:.88rem}
+.opt .t b::after{content:"optional"; margin-left:8px; font-size:.75rem; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px}
+li.done .t b{text-decoration:line-through; text-decoration-thickness:2px; color:var(--muted); font-weight:400}
+li.done .t small{display:none}
+.t b{font-weight:600}
+footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.9rem}
+button{font:inherit; font-size:.9rem; background:none; border:1.5px solid var(--ink); border-radius:6px; padding:4px 12px; color:var(--ink); cursor:pointer}
+button:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><h1>Maths exam checklist</h1><div class="pct" id="total">0%</div></div>
+  <p class="sub">Overall progress. Each of the 5 units counts for 20%.</p>
+  <div class="bar" role="progressbar" aria-label="Overall progress" id="totalbar"><i id="totalfill"></i></div>
+</header>
+<main id="units"></main>
+<footer>
+  <span>Optional topics don’t count toward progress. <span id="status">Saved in this browser</span></span>
+  <button id="reset" type="button">Reset all</button>
+</footer>
+</div>
+<script>
+const UNITS=[
+ {n:"Unit 1: Infinite series and improper integrals",note:"Improper integrals weren’t taught in class; basic definitions only.",t:[
+  ["Comparison test"],["Limit comparison test"],["p-test"],["Root test"],["Ratio test"],
+  ["Raabe’s test","and other standard tests; practise mixed-concept problems"],
+  ["Improper integrals: basic definitions","and standard types, no depth needed"]]},
+ {n:"Unit 2: Multivariable calculus and multiple integrals",note:"Change of variables is low priority; skip it if short on time.",t:[
+  ["Partial derivatives"],["Total differentials and total derivatives"],["Jacobians"],["Euler’s theorem"],
+  ["Maclaurin and Taylor series in two variables"],["Beta and Gamma functions","use the shared notes; skim the proofs"],
+  ["Double integration"],["Triple integration"],["Change of order of integration"],
+  ["Finding limits from a graph","graph-based region problems"],
+  ["Change of variables (polar, spherical)","low priority",1]]},
+ {n:"Unit 3: Vector calculus",hi:1,note:"Don’t skip any core topic here. Theorem verifications are unlikely; skim only.",t:[
+  ["Gradient"],["Directional derivative"],["Divergence"],["Curl"],["Solenoidal and irrotational vectors"],
+  ["Line integrals"],["Surface integrals"],["Volume integrals"],
+  ["Stokes’ theorem","statement and evaluation problems"],["Green’s theorem","statement and evaluation problems"],
+  ["Gauss’s divergence theorem","statement and evaluation problems"],
+  ["Verification of the theorems","unlikely to appear; read the PDF if time allows",1]]},
+ {n:"Unit 4: Matrices and linear algebra",note:"Vector spaces and subspaces are excluded.",t:[
+  ["Matrix representation and elementary transformations"],["Echelon form"],["Rank of a matrix"],
+  ["Systems of linear equations","follow the previous exam’s question pattern"],
+  ["Cayley-Hamilton theorem"],["Eigenvalues and eigenvectors"]]},
+ {n:"Unit 5: Maxima and minima",note:"Little class time was spent here, so prepare all three topics carefully.",t:[
+  ["Maxima and minima of functions of two variables"],["Lagrange’s multipliers: one constraint"],
+  ["Lagrange’s multipliers: two constraints"]]}
+];
+const $=id=>document.getElementById(id);
+const KEY="maths-exam-checklist-v1";
+let saved={}, store="none";
+function load(){
+  try{const v=localStorage.getItem(KEY);if(v){store="local";return JSON.parse(v)||{}}}catch(e){}
+  try{const v=sessionStorage.getItem(KEY);if(v){store="session";return JSON.parse(v)||{}}}catch(e){}
+  try{if(window.name.indexOf(KEY+":")===0){store="tab";return JSON.parse(window.name.slice(KEY.length+1))||{}}}catch(e){}
+  return {};
+}
+function persist(){
+  const j=JSON.stringify(saved);let ok=false;
+  try{localStorage.setItem(KEY,j);ok=localStorage.getItem(KEY)===j;if(ok)store="local"}catch(e){}
+  try{sessionStorage.setItem(KEY,j)}catch(e){}
+  try{window.name=KEY+":"+j}catch(e){}
+  const m=$("status");
+  m.textContent=ok?"Saved in this browser":"Browser is blocking permanent saving. Progress survives reloads in this tab only.";
+  m.style.color=ok?"":"var(--warn)";
+}
+saved=load();
+const root=$("units");
+UNITS.forEach((u,ui)=>{
+  const s=document.createElement("section");s.className="unit";
+  s.innerHTML=`<div class="uhead"><h2>${u.n}${u.hi?'<span class="badge">High priority</span>':''}</h2><span class="count" id="c${ui}"></span></div>
+  <div class="bar" role="progressbar" aria-label="${u.n} progress"><i id="f${ui}"></i></div>
+  <p class="note">${u.note}</p><ul>`+u.t.map((t,ti)=>{
+    const id=`${ui}-${ti}`;
+    return `<li class="${t[2]?'opt':''}" id="li${id}"><label><input type="checkbox" data-id="${id}" ${t[2]?'data-opt="1"':''}><span class="t"><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}</span></label></li>`;
+  }).join("")+`</ul>`;
+  root.appendChild(s);
+});
+function update(){
+  let sum=0;
+  UNITS.forEach((u,ui)=>{
+    const boxes=[...root.querySelectorAll(`input[data-id^="${ui}-"]`)];
+    const core=boxes.filter(b=>!b.dataset.opt), done=core.filter(b=>b.checked).length;
+    const p=Math.round(done/core.length*100); sum+=done/core.length;
+    $("f"+ui).style.width=p+"%"; $("c"+ui).textContent=`${done}/${core.length} · ${p}%`;
+    boxes.forEach(b=>$("li"+b.dataset.id).classList.toggle("done",b.checked));
+  });
+  const tp=Math.round(sum/UNITS.length*100);
+  $("total").textContent=tp+"%"; $("totalfill").style.width=tp+"%";
+  $("totalbar").setAttribute("aria-valuenow",tp);
+}
+root.querySelectorAll("input").forEach(b=>{
+  b.checked=!!saved[b.dataset.id];
+  b.addEventListener("change",()=>{
+    saved[b.dataset.id]=b.checked;
+    persist();update();
+  });
+});
+$("reset").addEventListener("click",()=>{
+  if(!confirm("Clear all ticks?"))return;
+  saved={};
+  root.querySelectorAll("input").forEach(b=>b.checked=false);persist();update();
+});
+update();
+persist();
+window.addEventListener("pagehide",persist);
+window.addEventListener("storage",e=>{
+  if(e.key!==KEY)return;
+  try{saved=JSON.parse(e.newValue)||{}}catch(x){saved={}}
+  root.querySelectorAll("input").forEach(b=>b.checked=!!saved[b.dataset.id]);update();
+});
+</script>
+</body>
+</html>
