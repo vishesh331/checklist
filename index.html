@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths exam checklist</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Physics exam checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#eef3f6; --grid:#d5e0e8; --ink:#14263a; --muted:#5d6f80;
-  --card:#fbfdfe; --line:#c3d1dc; --accent:#1f6f5c; --accent-soft:#d3ebe3; --warn:#a4561f;
+  --card:#fbfdfe; --line:#c3d1dc; --accent:#3b4fa3; --accent-soft:#dfe4f5; --warn:#a4561f;
   --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -22,15 +23,26 @@ body{
 header{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:2px solid var(--ink); padding:18px 0 14px; margin:0 -16px 24px; padding-left:16px; padding-right:16px}
 .top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
 h1{font:700 1.6rem/1.1 var(--head); margin:0}
-.pct{font:700 2.4rem/1 var(--head); color:var(--accent)}
+.pct{font:600 2.2rem/1 var(--mono); color:var(--accent)}
 .sub{color:var(--muted); font-size:.95rem; margin:4px 0 10px}
 .bar{height:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:7px; overflow:hidden}
-.bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .35s ease}
+.bar i{display:block; height:100%; width:0; background-color:var(--accent); transition:width .35s ease;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'><path d='M0 6C5-2 15-2 20 6S35 14 40 6' fill='none' stroke='white' stroke-opacity='.55' stroke-width='1.6'/></svg>");
+  background-size:40px 100%; animation:drift 1.4s linear infinite}
+@keyframes drift{to{background-position-x:40px}}
+h1{display:flex; align-items:center; gap:10px}
+.atom{width:44px; height:44px; flex:none; color:var(--accent)}
+.atom g{transform-origin:50% 50%; animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ic{width:26px; height:26px; flex:none; margin-right:8px; vertical-align:-6px; color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.eq{font:600 .85rem/1.3 var(--mono); color:var(--accent); background:var(--accent-soft); display:inline-block; border-radius:5px; padding:3px 9px; margin:0 0 8px}
+.unit.full{box-shadow:0 0 0 3px var(--accent-soft),5px 5px 0 var(--accent)}
+.unit.full .count{color:var(--accent); font-weight:600}
 .unit{background:var(--card); border:1.5px solid var(--ink); border-radius:10px; margin-bottom:20px; padding:16px 18px 10px}
 .uhead{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 h2{font:700 1.2rem/1.2 var(--head); margin:0}
 .badge{font-size:.8rem; font-weight:600; color:var(--warn); border:1.5px solid var(--warn); border-radius:5px; padding:0 6px; margin-left:8px; white-space:nowrap}
-.count{color:var(--muted); font-size:.9rem; white-space:nowrap}
+.count{font-family:var(--mono); color:var(--muted); font-size:.9rem; white-space:nowrap}
 .unit .bar{height:8px; margin:8px 0 8px; border-width:1px}
 .note{color:var(--muted); font-size:.9rem; margin:0 0 6px}
 ul{list-style:none; margin:0; padding:0}
@@ -48,50 +60,39 @@ li.done .t small{display:none}
 footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.9rem}
 button{font:inherit; font-size:.9rem; background:none; border:1.5px solid var(--ink); border-radius:6px; padding:4px 12px; color:var(--ink); cursor:pointer}
 button:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.bar i,.atom g{transition:none; animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><h1>Maths exam checklist</h1><div class="pct" id="total">0%</div></div>
-  <p class="sub">Overall progress. Each of the 5 units counts for 20%.</p>
+  <div class="top"><h1><svg class="atom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g><ellipse cx="24" cy="24" rx="20" ry="7.5"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(120 24 24)"/><circle cx="44" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="14" cy="41.3" r="2.4" fill="currentColor" stroke="none"/><circle cx="14" cy="6.7" r="2.4" fill="currentColor" stroke="none"/></g><circle cx="24" cy="24" r="3.6" fill="currentColor" stroke="none"/></svg>Physics exam checklist</h1><div class="pct" id="total">0%</div></div>
+  <p class="sub">Overall progress. Each of the 5 units counts for 20%. Experiments are not included.</p>
   <div class="bar" role="progressbar" aria-label="Overall progress" id="totalbar"><i id="totalfill"></i></div>
 </header>
 <main id="units"></main>
 <footer>
-  <span>Optional topics don’t count toward progress. <span id="status">Saved in this browser</span></span>
+  <span><span id="status">Saved in this browser</span></span>
   <button id="reset" type="button">Reset all</button>
 </footer>
 </div>
 <script>
 const UNITS=[
- {n:"Unit 1: Infinite series and improper integrals",note:"Improper integrals weren’t taught in class; basic definitions only.",t:[
-  ["Comparison test"],["Limit comparison test"],["p-test"],["Root test"],["Ratio test"],
-  ["Raabe’s test","and other standard tests; practise mixed-concept problems"],
-  ["Improper integrals: basic definitions","and standard types, no depth needed"]]},
- {n:"Unit 2: Multivariable calculus and multiple integrals",note:"Change of variables is low priority; skip it if short on time.",t:[
-  ["Partial derivatives"],["Total differentials and total derivatives"],["Jacobians"],["Euler’s theorem"],
-  ["Maclaurin and Taylor series in two variables"],["Beta and Gamma functions","use the shared notes; skim the proofs"],
-  ["Double integration"],["Triple integration"],["Change of order of integration"],
-  ["Finding limits from a graph","graph-based region problems"],
-  ["Change of variables (polar, spherical)","low priority",1]]},
- {n:"Unit 3: Vector calculus",hi:1,note:"Don’t skip any core topic here. Theorem verifications are unlikely; skim only.",t:[
-  ["Gradient"],["Directional derivative"],["Divergence"],["Curl"],["Solenoidal and irrotational vectors"],
-  ["Line integrals"],["Surface integrals"],["Volume integrals"],
-  ["Stokes’ theorem","statement and evaluation problems"],["Green’s theorem","statement and evaluation problems"],
-  ["Gauss’s divergence theorem","statement and evaluation problems"],
-  ["Verification of the theorems","unlikely to appear; read the PDF if time allows",1]]},
- {n:"Unit 4: Matrices and linear algebra",note:"Vector spaces and subspaces are excluded.",t:[
-  ["Matrix representation and elementary transformations"],["Echelon form"],["Rank of a matrix"],
-  ["Systems of linear equations","follow the previous exam’s question pattern"],
-  ["Cayley-Hamilton theorem"],["Eigenvalues and eigenvectors"]]},
- {n:"Unit 5: Maxima and minima",note:"Little class time was spent here, so prepare all three topics carefully.",t:[
-  ["Maxima and minima of functions of two variables"],["Lagrange’s multipliers: one constraint"],
-  ["Lagrange’s multipliers: two constraints"]]}
+{"n": "Unit 1: Relativistic mechanics", "note": "Frames of reference through to the energy-momentum relation.", "t": [["Inertial and non-inertial frames of reference"], ["Michelson-Morley experiment"], ["Galilean transformation equations"], ["Lorentz transformation equations"], ["Length contraction"], ["Time dilation", "and its experimental evidence"], ["Relativistic velocity addition formula"], ["Relativistic variation of mass with velocity", "and the evidence for it"], ["Einstein’s mass-energy equivalence", "with examples from nuclear physics"], ["Relativistic energy-momentum relation"]]},
+{"n": "Unit 2: Quantum mechanics", "note": "Concepts first, then the Schrödinger equation and the particle in a box.", "t": [["Dual nature of matter and radiation"], ["Heisenberg’s uncertainty principle", "and its applications"], ["Wave packet concept"], ["Davisson-Germer experiment"], ["Postulates of quantum mechanics"], ["Physical significance of the wave function"], ["Schrödinger equation: time-independent"], ["Schrödinger equation: time-dependent"], ["Particle in a one-dimensional box", "application of the Schrödinger equation"]]},
+{"n": "Unit 3: Electromagnetic theory", "note": "Maxwell’s equations in free space, dielectrics and conductors.", "t": [["Derivation of Maxwell’s equations", "and their physical significance"], ["Maxwell’s correction of Ampere’s law", "and the concept of displacement current"], ["Poynting theorem"], ["Maxwell’s equations in free space", "and the velocity of electromagnetic waves"], ["Transverse character of the wave", "orthogonality of E, H and k vectors"], ["Maxwell’s equations in a dielectric medium", "wave velocity, compared with free space"], ["Maxwell’s equations in conducting media", "and the solution of the differential equation"], ["Skin depth and its significance"]]},
+{"n": "Unit 4: Materials of technological importance I", "note": "Semiconducting materials and nanomaterials.", "t": [["Concept of energy bands in solids"], ["Carrier concentration and conductivity", "in intrinsic and extrinsic semiconductors"], ["Temperature dependence of conductivity"], ["Compound semiconductors"], ["Amorphous semiconductors"], ["Basic principles of nanoscience and technology"], ["Classification of nanomaterials"], ["Quantum dot, quantum wire and quantum well"], ["Top-down and bottom-up approaches"]]},
+{"n": "Unit 5: Materials of technological importance II", "note": "Dielectric and superconducting materials.", "t": [["Dielectric materials and their types"], ["Concept of dielectric polarization"], ["Different types of polarization"], ["Dielectric loss and its importance"], ["Resistivity of superconductors"], ["Type-I and Type-II superconductors"], ["Meissner effect"], ["Applications of superconducting materials"]]}
 ];
 const $=id=>document.getElementById(id);
-const KEY="maths-exam-checklist-v1";
+const IC=[
+ '<path d="M12 12 5 4h14zM12 12 5 20h14z"/>',
+ '<path d="M2 12c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/>',
+ '<path d="M2 12c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" stroke-dasharray="2 2.5"/>',
+ '<path d="M3 4h18v5H3zM3 15h18v5H3zM12 9.5v5M10 12.5l2 2 2-2"/>',
+ '<path d="M8 4h8v6H8zM4 20h16M7 14c3 2.5 7 2.5 10 0"/>'];
+const EQ=["E² = (pc)² + (m₀c²)²","iħ ∂ψ/∂t = Ĥψ","∇×B = μ₀J + μ₀ε₀ ∂E/∂t","n·p = nᵢ²","ρ = 0 for T &lt; T<sub>c</sub>"];
+const KEY="physics-exam-checklist-v1";
 let saved={}, store="none";
 function load(){
   try{const v=localStorage.getItem(KEY);if(v){store="local";return JSON.parse(v)||{}}}catch(e){}
@@ -112,9 +113,9 @@ saved=load();
 const root=$("units");
 UNITS.forEach((u,ui)=>{
   const s=document.createElement("section");s.className="unit";
-  s.innerHTML=`<div class="uhead"><h2>${u.n}${u.hi?'<span class="badge">High priority</span>':''}</h2><span class="count" id="c${ui}"></span></div>
+  s.innerHTML=`<div class="uhead"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[ui]}</svg>${u.n}${u.hi?'<span class="badge">High priority</span>':''}</h2><span class="count" id="c${ui}"></span></div>
   <div class="bar" role="progressbar" aria-label="${u.n} progress"><i id="f${ui}"></i></div>
-  <p class="note">${u.note}</p><ul>`+u.t.map((t,ti)=>{
+  <p class="eq">${EQ[ui]}</p><p class="note">${u.note}</p><ul>`+u.t.map((t,ti)=>{
     const id=`${ui}-${ti}`;
     return `<li class="${t[2]?'opt':''}" id="li${id}"><label><input type="checkbox" data-id="${id}" ${t[2]?'data-opt="1"':''}><span class="t"><b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}</span></label></li>`;
   }).join("")+`</ul>`;
@@ -126,7 +127,8 @@ function update(){
     const boxes=[...root.querySelectorAll(`input[data-id^="${ui}-"]`)];
     const core=boxes.filter(b=>!b.dataset.opt), done=core.filter(b=>b.checked).length;
     const p=Math.round(done/core.length*100); sum+=done/core.length;
-    $("f"+ui).style.width=p+"%"; $("c"+ui).textContent=`${done}/${core.length} · ${p}%`;
+    $("f"+ui).style.width=p+"%"; $("c"+ui).textContent=`${done}/${core.length} · ${p}%`+(p===100?" · complete":"");
+    root.children[ui].classList.toggle("full",p===100);
     boxes.forEach(b=>$("li"+b.dataset.id).classList.toggle("done",b.checked));
   });
   const tp=Math.round(sum/UNITS.length*100);
