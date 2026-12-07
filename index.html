@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physics exam checklist</title>
+<title>BEE exam checklist</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#eef3f6; --grid:#d5e0e8; --ink:#14263a; --muted:#5d6f80;
-  --card:#fbfdfe; --line:#c3d1dc; --accent:#3b4fa3; --accent-soft:#dfe4f5; --warn:#a4561f;
+  --card:#fbfdfe; --line:#c3d1dc; --accent:#c2410c; --accent-soft:#fde6d6; --warn:#8a3a0a;
   --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
@@ -27,13 +27,13 @@ h1{font:700 1.6rem/1.1 var(--head); margin:0}
 .sub{color:var(--muted); font-size:.95rem; margin:4px 0 10px}
 .bar{height:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:7px; overflow:hidden}
 .bar i{display:block; height:100%; width:0; background-color:var(--accent); transition:width .35s ease;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'><path d='M0 6C5-2 15-2 20 6S35 14 40 6' fill='none' stroke='white' stroke-opacity='.55' stroke-width='1.6'/></svg>");
-  background-size:40px 100%; animation:drift 1.4s linear infinite}
-@keyframes drift{to{background-position-x:40px}}
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'><circle cx='12' cy='6' r='3' fill='%23fde68a'/></svg>");
+  background-size:24px 100%; animation:drift 1.4s linear infinite}
+@keyframes drift{to{background-position-x:24px}}
 h1{display:flex; align-items:center; gap:10px}
 .atom{width:44px; height:44px; flex:none; color:var(--accent)}
-.atom g{transform-origin:50% 50%; animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.atom g{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
 .ic{width:26px; height:26px; flex:none; margin-right:8px; vertical-align:-6px; color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 .eq{font:600 .85rem/1.3 var(--mono); color:var(--accent); background:var(--accent-soft); display:inline-block; border-radius:5px; padding:3px 9px; margin:0 0 8px}
 .unit.full{box-shadow:0 0 0 3px var(--accent-soft),5px 5px 0 var(--accent)}
@@ -66,8 +66,8 @@ button:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><h1><svg class="atom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g><ellipse cx="24" cy="24" rx="20" ry="7.5"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(120 24 24)"/><circle cx="44" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="14" cy="41.3" r="2.4" fill="currentColor" stroke="none"/><circle cx="14" cy="6.7" r="2.4" fill="currentColor" stroke="none"/></g><circle cx="24" cy="24" r="3.6" fill="currentColor" stroke="none"/></svg>Physics exam checklist</h1><div class="pct" id="total">0%</div></div>
-  <p class="sub">Overall progress. Each of the 5 units counts for 20%. Experiments are not included.</p>
+  <div class="top"><h1><svg class="atom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><g><circle cx="24" cy="24" r="20"/><path d="M27 8 14 27h9l-2 13 13-19h-9z" fill="currentColor" stroke="none"/></g></svg>BEE exam checklist</h1><div class="pct" id="total">0%</div></div>
+  <p class="sub">Overall progress. Each of the 5 modules counts for 20%. Experiments are not included.</p>
   <div class="bar" role="progressbar" aria-label="Overall progress" id="totalbar"><i id="totalfill"></i></div>
 </header>
 <main id="units"></main>
@@ -78,21 +78,21 @@ button:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
 </div>
 <script>
 const UNITS=[
-{"n": "Unit 1: Relativistic mechanics", "note": "Frames of reference through to the energy-momentum relation.", "t": [["Inertial and non-inertial frames of reference"], ["Michelson-Morley experiment"], ["Galilean transformation equations"], ["Lorentz transformation equations"], ["Length contraction"], ["Time dilation", "and its experimental evidence"], ["Relativistic velocity addition formula"], ["Relativistic variation of mass with velocity", "and the evidence for it"], ["Einstein’s mass-energy equivalence", "with examples from nuclear physics"], ["Relativistic energy-momentum relation"]]},
-{"n": "Unit 2: Quantum mechanics", "note": "Concepts first, then the Schrödinger equation and the particle in a box.", "t": [["Dual nature of matter and radiation"], ["Heisenberg’s uncertainty principle", "and its applications"], ["Wave packet concept"], ["Davisson-Germer experiment"], ["Postulates of quantum mechanics"], ["Physical significance of the wave function"], ["Schrödinger equation: time-independent"], ["Schrödinger equation: time-dependent"], ["Particle in a one-dimensional box", "application of the Schrödinger equation"]]},
-{"n": "Unit 3: Electromagnetic theory", "note": "Maxwell’s equations in free space, dielectrics and conductors.", "t": [["Derivation of Maxwell’s equations", "and their physical significance"], ["Maxwell’s correction of Ampere’s law", "and the concept of displacement current"], ["Poynting theorem"], ["Maxwell’s equations in free space", "and the velocity of electromagnetic waves"], ["Transverse character of the wave", "orthogonality of E, H and k vectors"], ["Maxwell’s equations in a dielectric medium", "wave velocity, compared with free space"], ["Maxwell’s equations in conducting media", "and the solution of the differential equation"], ["Skin depth and its significance"]]},
-{"n": "Unit 4: Materials of technological importance I", "note": "Semiconducting materials and nanomaterials.", "t": [["Concept of energy bands in solids"], ["Carrier concentration and conductivity", "in intrinsic and extrinsic semiconductors"], ["Temperature dependence of conductivity"], ["Compound semiconductors"], ["Amorphous semiconductors"], ["Basic principles of nanoscience and technology"], ["Classification of nanomaterials"], ["Quantum dot, quantum wire and quantum well"], ["Top-down and bottom-up approaches"]]},
-{"n": "Unit 5: Materials of technological importance II", "note": "Dielectric and superconducting materials.", "t": [["Dielectric materials and their types"], ["Concept of dielectric polarization"], ["Different types of polarization"], ["Dielectric loss and its importance"], ["Resistivity of superconductors"], ["Type-I and Type-II superconductors"], ["Meissner effect"], ["Applications of superconducting materials"]]}
+{"n": "Module 1: DC circuit analysis and network theorems", "note": "Simple numerical problems on the network theorems.", "t": [["Network concepts, active and passive elements"], ["Voltage and current sources"], ["Linearity and linear networks"], ["Unilateral and bilateral elements"], ["R, L and C as linear elements"], ["Source transformation"], ["Kirchhoff’s laws (KCL and KVL)"], ["Loop (mesh) and nodal analysis"], ["Star-delta (Y–Δ) transformation"], ["Superposition theorem"], ["Thévenin’s theorem"], ["Norton’s theorem"], ["Maximum power transfer theorem"]]},
+{"n": "Module 2: Steady-state analysis of single-phase AC circuits", "note": "Simple numerical problems on power factor and resonance.", "t": [["Sinusoidal, square and triangular waveforms", "average and RMS (effective) values"], ["Form factor and peak factor"], ["Phasor concepts", "phasor representation of alternating voltage and current"], ["Series RLC circuits"], ["Parallel RLC circuits"], ["Series-parallel RLC circuits"], ["Apparent, active and reactive power"], ["Power factor", "causes and disadvantages of low power factor"], ["Power factor improvement"], ["Resonance in series circuits"], ["Resonance in parallel circuits"]]},
+{"n": "Module 3: Three-phase AC circuits", "note": "Balanced supply and balanced load.", "t": [["Necessity and advantages of three-phase systems"], ["Phase sequence"], ["Star (Y) and delta (Δ) connections"], ["Balanced supply and balanced load"], ["Line and phase voltage and current relationships"], ["Three-phase power measurement", "including the two-wattmeter method"]]},
+{"n": "Module 4: Magnetic circuits and transformers", "note": "Simple numerical problems on transformer efficiency.", "t": [["Basic concepts of magnetic circuits"], ["Analogy between electric and magnetic circuits"], ["Magnetic circuits with DC and AC excitation"], ["Magnetic leakage"], ["B–H curve"], ["Hysteresis and eddy current losses"], ["Magnetic circuit calculations"], ["Single-phase transformer: principle of operation and construction"], ["Transformer EMF equation"], ["Transformer power losses and efficiency"]]},
+{"n": "Module 5: Electromechanical energy conversion", "note": "DC machines and the three-phase induction motor.", "t": [["Basic principles of electromechanical energy conversion"], ["Types of DC machines"], ["EMF equation of a DC generator"], ["Torque equation of a DC motor"], ["Speed–torque characteristics of DC series and shunt motors"], ["Applications of DC machines"], ["Three-phase induction motor: types"], ["Induction motor: principle of operation"], ["Slip–torque characteristics"], ["Applications of the induction motor"]]}
 ];
 const $=id=>document.getElementById(id);
 const IC=[
- '<path d="M12 12 5 4h14zM12 12 5 20h14z"/>',
- '<path d="M2 12c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/>',
- '<path d="M2 12c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" stroke-dasharray="2 2.5"/>',
- '<path d="M3 4h18v5H3zM3 15h18v5H3zM12 9.5v5M10 12.5l2 2 2-2"/>',
- '<path d="M8 4h8v6H8zM4 20h16M7 14c3 2.5 7 2.5 10 0"/>'];
-const EQ=["E² = (pc)² + (m₀c²)²","iħ ∂ψ/∂t = Ĥψ","∇×B = μ₀J + μ₀ε₀ ∂E/∂t","n·p = nᵢ²","ρ = 0 for T &lt; T<sub>c</sub>"];
-const KEY="physics-exam-checklist-v1";
+ '<path d="M2 12h4l2-6 3 12 3-12 3 12 2-6h3"/>',
+ '<path d="M2 12c2.5-9 5-9 7.5 0s5 9 7.5 0 3-5 5-3"/><path d="M2 12h20" stroke-dasharray="2 2.5"/>',
+ '<path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" transform="translate(0,-5)"/><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" transform="translate(0,5)"/>',
+ '<path d="M8 4a2 2 0 0 0 0 4a2 2 0 0 0 0 4a2 2 0 0 0 0 4a2 2 0 0 0 0 4M16 4a2 2 0 0 1 0 4a2 2 0 0 1 0 4a2 2 0 0 1 0 4a2 2 0 0 1 0 4M11.2 3v18M12.8 3v18"/>',
+ '<circle cx="12" cy="12" r="9"/><path d="M8 16V8l4 5 4-5v8"/>'];
+const EQ=["V = IR","P = VI cos φ","V<sub>L</sub> = √3 V<sub>ph</sub>","E = 4.44 f N Φ<sub>m</sub>","T ∝ Φ I<sub>a</sub>"];
+const KEY="bee-exam-checklist-v1";
 let saved={}, store="none";
 function load(){
   try{const v=localStorage.getItem(KEY);if(v){store="local";return JSON.parse(v)||{}}}catch(e){}
